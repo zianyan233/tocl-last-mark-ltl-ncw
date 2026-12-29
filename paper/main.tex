@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\need}{\operatorname{Need}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\F}{\mathrm{F}}
+\newcommand{\G}{\mathrm{G}}
+\newcommand{\X}{\mathrm{X}}
+\newcommand{\U}{\mathbin{\mathrm{U}}}
+\title{The last marked valuation:\\a doubly exponential lower bound from LTL\\
+to nondeterministic co-B\"uchi automata}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can every LTL formula admitting a nondeterministic co-B\"uchi word
+automaton be translated into one of singly exponential size?
+We give a negative answer to this question of Kupferman and Vardi.
+A formula of tree size $26n+12$ accepts if there are infinitely many
+marks or the last marked $n$-bit value has occurred at an earlier mark.
+A deterministic co-B\"uchi monitor suffices, but every nondeterministic
+one needs at least $2^{2^n}$ states. The proof associates to each reachable
+state the addresses common to all histories reaching it. On suitably
+spaced inputs every subset occurs as such an intersection. Lean checks
+the formula, recognition, lower bound and universal B\"uchi dual.
+We also give a fixed-alphabet variant on paper.
+\end{abstract}
+
+\section{The translation question}
+
+In the last paragraph of Section~6 of their TOCL paper, Kupferman and
+Vardi~\cite{KV} ask whether a singly exponential translation from LTL
+to nondeterministic co-B\"uchi word automata (NCW) exists on the domain
+where translation is possible. They also give the dual formulation with
+universal B\"uchi word automata. The earlier LICS paper~\cite{LICS}
+and the journal paper give lower bounds for other targets, in particular
+deterministic B\"uchi automata. A deterministic lower bound alone leaves
+the nondeterministic question unanswered. Our result concerns the two
+word-automaton questions, not the size of arbitrary equivalent
+alternation-free modal $\mu$-calculus formulas.
+
+An NCW has a finite state set $Q$, a set of initial states, a transition
+relation and a set of good states. On $w=w_0w_1\cdots$ a run starts in
+an initial state $q_0$ and follows $q_i\xrightarrow{w_i}q_{i+1}$ for
+all $i\ge0$. Acceptance requires some infinite run to stay in good states
+from some time on. No resolution of the choices using just the past
+is assumed. We count states. In LTL we count one node per proposition,
+constant or connective, with binary conjunction and disjunction.
+$\F$ and $\G$ include the present, and $\X$ moves one step forward.
+
+\begin{theorem}\label{main}
+For each $n\ge0$ there is an LTL formula over $n+1$ propositions
+of size $26n+12$ recognizable by a deterministic co-B\"uchi automaton
+with at most $2\cdot 2^{2^n}$ states. Every NCW for it has at least
+$2^{2^n}$ states. For universal B\"uchi automata the same bounds hold
+for its negation, of size $26n+13$.
+\end{theorem}
+
+The worst-case minimum for translatable formulas of size at most $s$
+is therefore $2^{2^{\Theta(s)}}$. Indeed take
+$n=\lfloor(s-12)/26\rfloor$ for the NCW lower bound. For the upper
+bound, the standard LTL-to-nondeterministic-B\"uchi translation gives
+$N=2^{O(s)}$ states~\cite[Section 5]{KV}; on the promised domain
+Theorem~3.6 of Boker and Kupferman~\cite{BK} gives at most $N2^N$
+states. Complementing the formula and dualizing gives the other upper
+bound. In particular, even $2^{\mathrm{poly}(s)}$ does not suffice.
+
+\section{A monitor and a small formula}
+
+Let $A$ be any nonempty finite set of addresses. An input letter is
+a pair in $\{0,1\}\times A$; a one in the first coordinate marks the
+letter. The address of an unmarked letter is immaterial. Call such a
+letter a blank. Define $L_A$ by the following alternatives:
+\begin{enumerate}
+\item there are infinitely many marks;
+\item there is a last mark, and its address occurs at a strictly earlier
+mark.
+\end{enumerate}
+In particular, zero marks and one mark both give rejection.
+
+Store a pair $(S,b)$, initially $(\varnothing,0)$. Blanks do nothing.
+On a mark with address $x$, set
+\[
+ (S,b)\longmapsto (S\cup\{x\},\,1_{x\in S}).
+\]
+The membership test uses the old set. Exactly the states with $b=1$
+are good. After a finite nonzero number of marks the final flag gives
+precisely the required answer. If marks continue forever, only finitely
+many introduce a new address. After the next mark the flag stays one.
+This proves the claimed type of recognition for all inputs.
+
+Now take $A=\{0,1\}^n$, with mark proposition $m$ and bit
+propositions $p_1,\ldots,p_n$. Put
+\begin{align*}
+ D &:= m\land\X\G\neg m,\\
+ C_i &:= (p_i\land\F(D\land p_i))\lor
+           (\neg p_i\land\F(D\land\neg p_i)),\\
+ H_{n+1}&:=\top,\qquad H_i:=C_i\land H_{i+1}\quad(i=n,\ldots,1),\\
+ \varphi_n&:=\G\F m\lor\F\bigl(m\land(\X\F m\land H_1)\bigr).
+\end{align*}
+If the first disjunct fails, any witness to the second is a mark
+strictly before the last one. There is then just one position satisfying
+$D$. Thus every bit comparison refers to the \emph{same} position,
+and their conjunction is equality with its address. Conversely any
+earlier copy of the last address witnesses the second disjunct.
+For $n=0$ the test $H_1$ is true, but $\X\F m$ still requires a
+distinct later mark. Expanding all definitions gives $|D|=6$,
+$|C_i|=25$, $|H_1|=26n+1$ and $|\varphi_n|=26n+12$.
+
+\section{What every history must contain}
+
+For a finite word $u$, let $\supp(u)$ be the set of its marked
+addresses. Fix an arbitrary NCW for $L_A$ and write $d=|Q|$.
+For each reachable state $q$ define
+\[
+ \need(q)=\bigcap\{\supp(u):\text{some finite run from an initial
+ state reads $u$ and ends in $q$}\}.
+\]
+Histories in this intersection need not have the same length, nor
+need their runs be part of a previously selected accepting run.
+If $p\xrightarrow{a}q$ and $a$ is not a mark of $x$, then
+\begin{equation}\label{back}
+ x\in\need(q)\quad\Longrightarrow\quad x\in\need(p)
+\end{equation}
+for reachable $p$: extend each history by this edge.
+
+\begin{lemma}\label{quiet}
+Suppose a run reads a mark of $x$ from $p$ and then reads $d$
+blanks. If all $d+1$ states from just after the mark through the
+end of these blanks are good, then $x\in\need(p)$.
+\end{lemma}
+\begin{proof}
+Two of these states coincide. Follow the mark, then the blank prefix
+to the first of the two, and repeat the intervening nonempty blank
+segment forever. This gives an accepting continuation from $p$,
+regardless of the finite history reaching it. If one such history
+lacked $x$, the resulting word would have a unique occurrence of its
+last marked address and only finitely many marks. It would be rejected
+by the definition of $L_A$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{power}
+The map $\need$ on reachable states is onto the power set of $A$.
+\end{proposition}
+\begin{proof}
+There is an initial state since $L_A$ is nonempty. Its empty history
+gives the empty set. For a nonempty $S\subseteq A$, cycle through
+its elements as marks, inserting $d$ blanks after each. This word is
+accepted. Fix one accepting run and let $q$ be its state at any cut
+after which all states are good. The history up to the cut gives
+$\need(q)\subseteq S$.
+
+For $x\in S$ consider the first mark of $x$ at or after the cut.
+Lemma~\ref{quiet} puts $x$ in the intersection just before that
+mark. No intervening letter from the cut to that point marks $x$.
+Apply~\eqref{back} backwards along that finite segment to obtain
+$x\in\need(q)$. This works for every $x$ at the very same cut,
+so $\need(q)=S$.
+\end{proof}
+
+The proposition gives $d\ge2^{|A|}$. With the monitor and formula
+above this proves the NCW part of Theorem~\ref{main}. For the dual,
+declare the complement of the good set to be the B\"uchi set and
+require every infinite run to visit it infinitely often. This is
+exactly the negation of the existential co-B\"uchi condition, also
+when there is no infinite run. Reversing the operation proves the
+universal lower bound without changing the state count.
+
+\paragraph{Why a one-time query is insufficient.}
+If we drop the infinite-mark disjunct, a small NCW can guess an
+earlier marked address, wait for a later copy, and guess that no
+more marks follow. It stays bad until the second guess and rejects
+if the guess fails. This uses $O(|A|)$ states. With the disjunct
+restored, the infinite test word forces eventual goodness. No guess
+of a final position is made on that word; the proof creates a final
+position by changing the continuation.
+
+\section{An extension with a fixed alphabet}
+
+The growing alphabet in Theorem~\ref{main} is not essential for
+ruling out a singly exponential translation.
+
+\begin{proposition}
+Over three fixed propositions there are NCW-recognizable formulas
+of size $O(n\log(n+1))$, $n\ge1$, requiring at least $2^{2^n}$
+NCW states.
+\end{proposition}
+\begin{proof}
+Partition the eight valuations into five nonempty letter classes
+$s,e,c,0,1$, each tested by a constant-size formula. Write
+$B=\neg s\land\neg e$. A record starts at $s$ if the next delimiter
+is $e$, with a finite intervening string of $B$ letters. Thus replace
+$m$ throughout $\varphi_n$ by
+\[
+ R=s\land\X(B\U e),
+\]
+using strong until. Choose distinct binary codes $z_i$ of length
+$\lceil\log_2(n+1)\rceil$ for $1\le i\le n$. Let $P_i$ test the
+contiguous pattern $cz_i$ starting here, using one nested next
+operator per successive letter, and replace $p_i$ by
+$\X(B\U P_i)$. At a record start this tests occurrence of the
+pattern in the record body: the pattern itself contains no delimiter,
+and the search cannot pass the closing $e$. Hence a record carries
+the subset of codes found in it. The size bound follows by expansion.
+Any subset can be emitted by concatenating exactly its patterns
+inside $s,e$; the occurrences of $c$ prevent unintended codes.
+
+On arbitrary inputs a finite scanner resets on $s$, collects the
+patterns found since that start, and commits the resulting address
+only on the next $e$, returning to idle. An $e$ while idle is ignored.
+For instance the scanner can store a bounded suffix and the set of
+matches. An interrupted or unfinished record contributes nothing.
+Run the earlier deterministic monitor on commits, leaving it unchanged
+at every other step. Valid starts and commits are paired in the same
+order, even if there are infinitely many. With finitely many commits
+the flag freezes; with infinitely many it eventually stays good.
+This proves recognition with no input promise.
+
+For the lower bound use canonical records for the chosen addresses,
+separated by $d$ copies of the letter $0$. At cuts between whole
+records use intersections over histories consisting of complete
+canonical records and outside padding only. For nonempty $S$ choose
+a good cut just before a record in the periodic test for $S$.
+For each $x\in S$ follow that run through the next record for $x$
+and pump the following padding as in Lemma~\ref{quiet}. Any permitted
+history to the cut missing $x$ would now yield a word whose last
+record is its first $x$: concatenation at the idle boundary changes
+no record. Again the intersection is $S$, and an initial state
+accounts for the empty set.
+\end{proof}
+
+\section{Comparison and verification}
+
+The deterministic proofs in~\cite[Theorem 5.3]{KV} and~\cite{KR}
+compare a query with earlier blocks. We retain the bit comparison;
+we replace the explicit final query by a mark that can be made final
+after the run has entered its good suffix. Different past sets give
+different residual languages, but that fact by itself only separates
+deterministic states. The good-for-games lower bound
+of~\cite[Corollary 21]{BKS} restricts how nondeterminism is resolved.
+The comparison with chains in~\cite[p.~8]{E} uses semantic determinism
+of minimal history-deterministic components. Proposition~\ref{power}
+instead constrains \emph{all} histories arriving at a single state.
+
+The NBW-to-NCW separation in~\cite[Section 3.2]{BK} also exploits
+long gaps. There a finite counter or an error bounds a relevant
+gap length. Here arbitrarily long gaps are legal, and no counter
+is checked. The pointed-subset construction~\cite{W} counts
+layers of distinguished points for an NBW input. We have no such
+layers: one state is charged for each intersection of histories,
+and the input size is the expanded LTL syntax tree. These comparisons
+do not assert priority.
+
+\newpage
+\paragraph{Formal scope.}
+With Lean 4.36.0 and prebuilt Mathlib, run \texttt{sh verify.sh}.
+In \texttt{Key.lean}, \texttt{pump} and \texttt{back} implement
+Lemma~\ref{quiet} and~\eqref{back}. The total function \texttt{Need}
+also assigns a vacuous intersection to unreachable states; all the
+witnesses constructed in \texttt{supports} are reachable.
+\texttt{monitor\_correct} checks both directions of recognition.
+\texttt{Form.exact\_language} and \texttt{Form.size\_target} check
+the actual syntax and semantics. Theorems \texttt{separation} and
+\texttt{universal\_separation} package the two finite-parameter
+bounds with the explicit recognizing machines. \texttt{monitor\_size}
+counts the product type. The general upper bound from the literature, asymptotic
+comparisons and the fixed-alphabet extension are on paper.
+
+\begin{thebibliography}{9}
+\bibitem{LICS} O. Kupferman and M. Y. Vardi.
+\href{https://www.cs.rice.edu/~vardi/papers/lics98.pdf}{Freedom, weakness,
+and determinism: From linear-time to branching-time}. LICS, 1998.
+\bibitem{KV} O. Kupferman and M. Y. Vardi.
+\href{https://doi.org/10.1145/1055686.1055689}{From linear time to branching time}.
+ACM Trans. Comput. Logic 6(2), 273--294, 2005.
+\href{https://www.cs.rice.edu/~vardi/papers/lics98rj.pdf\#page=19}{Author version,
+Section 6, p.~19, final paragraph}.
+\bibitem{KR} O. Kupferman and A. Rosenberg.
+\href{https://www.cs.huji.ac.il/~ornak/publications/mochart10.pdf}{The blowup
+in translating LTL to deterministic automata}. MoChArt 2010,
+LNCS 6572, 85--94.
+\bibitem{BK} U. Boker and O. Kupferman.
+\href{https://doi.org/10.1145/2362355.2362357}{Translating to co-B\"uchi
+made tight, unified, and useful}. ACM Trans. Comput. Logic 13(4),
+article 29, 2012.
+\bibitem{BKS} U. Boker, O. Kupferman and M. Skrzypczak.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2017.18}{How deterministic
+are good-for-games automata?} FSTTCS, article 18, 2017.
+\bibitem{E} R. Ehlers.
+\href{https://arxiv.org/abs/2603.19806}{How concise are chains of
+co-B\"uchi automata?} arXiv:2603.19806, 2026.
+\bibitem{W} Y. Wang.
+\href{https://github.com/zianyan233/tocl-pointed-subset-packing}{The cost of
+remembering a point in a subset: B\"uchi to co-B\"uchi in
+$\Theta(n2^n)$ states}. Independent preprint.
+\end{thebibliography}
+\end{document}

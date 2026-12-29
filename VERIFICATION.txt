@@ -1,0 +1,13 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'LastMark.monitor_size' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.pump' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.supports' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.lower' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.monitor_correct' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.Form.size_target' depends on axioms: [propext, Quot.sound]
+'LastMark.Form.exact_language' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.separation' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.dual' depends on axioms: [propext, choice, Quot.sound]
+'LastMark.universal_separation' depends on axioms: [propext, choice, Quot.sound]
+exit=0

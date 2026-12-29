@@ -1,0 +1,32 @@
+{
+  "title": "The last marked valuation: a doubly exponential lower bound from LTL to nondeterministic co-Büchi automata",
+  "status": "preprint",
+  "date": "2026-12-30",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 with prebuilt Mathlib, one module, ten standard-axiom checks. Includes syntax size, word semantics, monitor correctness and cardinality, history intersections, arbitrary NCW lower bound and universal dual. General upper bound by citation, asymptotics and fixed-alphabet extension on paper.",
+  "problemSources": [
+    {
+      "label": "Kupferman and Vardi · ACM TOCL 6(2), 273–294 (2005)",
+      "url": "https://doi.org/10.1145/1055686.1055689"
+    },
+    {
+      "label": "Author full version · §6, p. 19, unnumbered final paragraph",
+      "url": "https://www.cs.rice.edu/~vardi/papers/lics98rj.pdf#page=19"
+    },
+    {
+      "label": "Precursor · LICS 1998",
+      "url": "https://www.cs.rice.edu/~vardi/papers/lics98.pdf"
+    },
+    {
+      "label": "Boker and Kupferman · upper construction, Theorem 3.6",
+      "url": "https://faculty.runi.ac.il/udiboker/files/TranslatingToCoBuchi.pdf#page=8"
+    }
+  ],
+  "scope": "[Kupferman–Vardi, §6, final paragraph](https://www.cs.rice.edu/~vardi/papers/lics98rj.pdf#page=19). Negative answer for LTL to nondeterministic co-Büchi word automata whenever possible, and dually universal Büchi. A size 26n+12 formula admits a deterministic co-Büchi monitor yet forces at least 2^(2^n) states in every NCW. This is not an AFMC lower bound or a priority claim. The related tocl-pointed-subset-packing concerns NBW input instead."
+}
