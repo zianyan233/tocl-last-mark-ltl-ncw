@@ -1,5 +1,7 @@
 # The last marked valuation: a doubly exponential lower bound from LTL to nondeterministic co-Büchi automata
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25835133)
+
 **Independent preprint · 2026-12-30** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Kupferman–Vardi, §6, final paragraph](https://www.cs.rice.edu/~vardi/papers/lics98rj.pdf#page=19). Negative answer for LTL to nondeterministic co-Büchi word automata whenever possible, and dually universal Büchi. A size 26n+12 formula admits a deterministic co-Büchi monitor yet forces at least 2^(2^n) states in every NCW. This is not an AFMC lower bound or a priority claim. The related tocl-pointed-subset-packing concerns NBW input instead.
